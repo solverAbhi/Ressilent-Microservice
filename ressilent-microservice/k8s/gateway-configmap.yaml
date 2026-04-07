@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gateway-config
+  namespace: gateway
+data:
+  SPRING_PROFILES_ACTIVE: prod
+  SERVICES_PAYMENT_URI: http://payment-service.services.svc.cluster.local:8081
+  SERVICES_USER_URI: http://user-service.services.svc.cluster.local:8082
+  SERVICES_ORDER_URI: http://order-service.services.svc.cluster.local:8083
+  GATEWAY_RATELIMIT_MAX_REQUESTS_PER_MINUTE: "1200"
